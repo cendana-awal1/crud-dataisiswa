@@ -1,0 +1,20 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    # Berjalan setiap hari Minggu dan Rabu jam 00:00 UTC (Bisa disesuaikan)
+    - cron: '0 0 * * 0,3'
+  workflow_dispatch: # Memungkinkan Anda menjalankan manual dari tab Actions
+
+jobs:
+  ping-db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase API
+        env:
+          URL: ${{ secrets.SUPABASE_URL }}
+          KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          curl -X GET "$URL/rest/v1/" \
+          -H "apikey: $KEY" \
+          -H "Authorization: Bearer $KEY"
